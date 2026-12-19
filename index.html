@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>ForgeAI — Premium AI Website Builder</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- ZIP export library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">⚡</span>
+    Forge<span>AI</span>
+    <small>STUDIO</small>
+  </div>
+
+  <div class="top-actions">
+    <span class="online-status">
+      <i></i> AI ENGINE
+    </span>
+    <button class="btn" id="clearProject">New Project</button>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- LEFT SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <section class="panel">
+
+      <div class="section-heading">
+        <h2>✨ Create Website</h2>
+        <span class="version">V2.0</span>
+      </div>
+
+      <label for="apiKey">Gemini API Key</label>
+
+      <div class="input-row">
+        <input
+          id="apiKey"
+          type="password"
+          placeholder="Enter Gemini API key"
+        >
+        <button class="btn" id="saveKey">Save</button>
+      </div>
+
+      <div id="apiStatus" class="helper">
+        No saved API key.
+      </div>
+
+      <label for="prompt">Describe your website</label>
+
+      <textarea
+        id="prompt"
+        placeholder="Create a premium luxury website for a modern architecture company.
+
+Design:
+Dark premium aesthetic, elegant typography, immersive images and smooth animations.
+
+Pages:
+Home, About, Services, Projects and Contact.
+
+Features:
+Responsive navigation, interactive gallery, animations, working forms and premium transitions.
+
+Make it look like a world-class digital agency created it."
+      ></textarea>
+
+      <div class="prompt-hint">
+        <span>✦</span>
+        Be descriptive for better results.
+      </div>
+
+      <button class="primary-btn" id="generate">
+        <span>✦</span> Generate Website
+      </button>
+
+      <button class="secondary-btn" id="regenerate">
+        ↻ Regenerate Project
+      </button>
+
+      <div class="status" id="status">
+        Ready to create your next project.
+      </div>
+
+    </section>
+
+    <!-- GENERATION SETTINGS -->
+
+    <section class="panel settings-panel">
+
+      <h3>Generation Engine</h3>
+
+      <div class="setting-item">
+        <span>Output Format</span>
+        <strong>Multi-file Project</strong>
+      </div>
+
+      <div class="setting-item">
+        <span>Code Structure</span>
+        <strong>Modular</strong>
+      </div>
+
+      <div class="setting-item">
+        <span>Responsive Design</span>
+        <strong class="green">Enabled</strong>
+      </div>
+
+      <div class="setting-item">
+        <span>3D Support</span>
+        <strong class="green">Enabled</strong>
+      </div>
+
+    </section>
+
+  </aside>
+
+
+  <!-- RIGHT WORKSPACE -->
+
+  <section class="workspace">
+
+    <!-- PREVIEW HEADER -->
+
+    <div class="workspace-header">
+
+      <div>
+        <h2>Website Preview</h2>
+        <p>Build, inspect and export your website.</p>
+      </div>
+
+      <div class="header-buttons">
+
+        <button class="btn" id="fullscreen">
+          ↗ Fullscreen
+        </button>
+
+        <button class="btn" id="newTab">
+          ↗ New Tab
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- DEVICE SWITCHER -->
+
+    <div class="preview-toolbar">
+
+      <div class="device-switcher">
+
+        <button class="device active" data-width="100%">
+          Desktop
+        </button>
+
+        <button class="device" data-width="768px">
+          Tablet
+        </button>
+
+        <button class="device" data-width="390px">
+          Mobile
+        </button>
+
+      </div>
+
+      <div class="preview-label">
+        <span class="live-dot"></span>
+        LIVE PREVIEW
+      </div>
+
+    </div>
+
+
+    <!-- WEBSITE PREVIEW -->
+
+    <div class="preview-area">
+
+      <div class="preview-device" id="previewDevice">
+
+        <div class="empty-state" id="emptyState">
+
+          <div class="empty-logo">⚡</div>
+
+          <h2>Your next masterpiece starts here.</h2>
+
+          <p>
+            Describe your vision and let ForgeAI
+            transform it into a complete website project.
+          </p>
+
+          <span class="empty-tag">MULTI-FILE GENERATION</span>
+
+        </div>
+
+        <iframe
+          id="preview"
+          title="Website Preview"
+          sandbox="allow-scripts allow-forms allow-modals allow-popups"
+        ></iframe>
+
+      </div>
+
+    </div>
+
+
+    <!-- FILE EXPLORER -->
+
+    <section class="files-panel">
+
+      <div class="files-header">
+
+        <div>
+          <h3>Project Explorer</h3>
+          <span id="fileCount">0 files generated</span>
+        </div>
+
+        <div class="file-actions">
+
+          <button class="btn" id="copyFile">
+            Copy File
+          </button>
+
+          <button class="btn" id="downloadZip">
+            ↓ Download ZIP
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="file-workspace">
+
+        <!-- FILE TREE -->
+
+        <div class="file-tree">
+
+          <div class="tree-heading">
+            <span>EXPLORER</span>
+            <span>PROJECT</span>
+          </div>
+
+          <div id="fileTree">
+
+            <div class="tree-empty">
+              <span>📁</span>
+              <p>Your generated files will appear here.</p>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CODE EDITOR -->
+
+        <div class="editor">
+
+          <div class="editor-header">
+
+            <div class="editor-tab" id="activeFile">
+              No file selected
+            </div>
+
+            <span id="codeLanguage">CODE</span>
+
+          </div>
+
+          <div class="editor-content">
+
+            <pre id="codeOutput">Generate a website to see your project files here.</pre>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <div class="project-footer">
+
+      <span id="projectStatus">
+        No project generated
+      </span>
+
+      <span id="totalSize">
+        0 KB
+      </span>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FULLSCREEN PREVIEW -->
+
+<div class="fullscreen-modal" id="fullscreenModal">
+
+  <div class="fullscreen-header">
+
+    <strong>⚡ ForgeAI — Live Preview</strong>
+
+    <button class="btn" id="closeFullscreen">
+      ✕ Close
+    </button>
+
+  </div>
+
+  <iframe
+    id="fullscreenFrame"
+    title="Fullscreen Website Preview"
+    sandbox="allow-scripts allow-forms allow-modals allow-popups"
+  ></iframe>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+
+<!-- APPLICATION JAVASCRIPT -->
+
+<script src="app.js"></script>
+
+</body>
+</html>
